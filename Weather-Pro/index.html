@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>WeatherPro</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body id="body" class="min-h-screen flex items-center justify-center p-4">
+
+<div class="container max-w-6xl w-full">
+
+    <!-- Header -->
+    <div class="flex justify-between items-center mb-6">
+        <h1 class="logo">☁ WeatherPro</h1>
+
+        <div id="clock" class="glass px-4 py-2"></div>
+    </div>
+
+    <!-- Search -->
+    <div class="relative mb-6">
+
+        <input
+            id="searchInput"
+            type="text"
+            placeholder="Search city..."
+            class="search-box"
+        >
+
+        <div id="suggestions" class="suggestions hidden"></div>
+
+    </div>
+
+    <!-- Loader -->
+    <div id="loader" class="hidden flex justify-center py-10">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Error -->
+    <div id="error" class="hidden text-center text-red-400 mb-4"></div>
+
+    <!-- Weather Card -->
+    <div id="weatherCard" class="glass p-6 hidden">
+
+        <div class="grid lg:grid-cols-2 gap-8">
+
+            <!-- Left -->
+            <div>
+
+                <h2 id="city"></h2>
+
+                <p id="country"></p>
+
+                <div class="flex items-center gap-4 mt-4">
+
+                    <img id="icon">
+
+                    <h1 id="temp"></h1>
+
+                </div>
+
+                <p id="condition"></p>
+
+                <p id="feelsLike"></p>
+
+                <p id="localTime"></p>
+
+                <p id="lastUpdated"></p>
+
+            </div>
+
+            <!-- Right -->
+
+            <div class="grid grid-cols-2 gap-4">
+
+                <div class="stat-card">
+                    💧 Humidity
+                    <span id="humidity"></span>
+                </div>
+
+                <div class="stat-card">
+                    🌬 Wind
+                    <span id="wind"></span>
+                </div>
+
+                <div class="stat-card">
+                    ☀ UV
+                    <span id="uv"></span>
+                </div>
+
+                <div class="stat-card">
+                    📊 Pressure
+                    <span id="pressure"></span>
+                </div>
+
+                <div class="stat-card">
+                    👀 Visibility
+                    <span id="visibility"></span>
+                </div>
+
+                <div class="stat-card">
+                    🌫 AQI
+                    <span id="aqi"></span>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Sun Info -->
+        <div class="grid md:grid-cols-2 gap-4 mt-6">
+
+            <div class="stat-card">
+                🌅 Sunrise
+                <span id="sunrise"></span>
+            </div>
+
+            <div class="stat-card">
+                🌇 Sunset
+                <span id="sunset"></span>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Weekend -->
+    <div id="weekendCard" class="glass p-4 mt-5 hidden"></div>
+
+    <!-- Forecast -->
+    <div id="forecast" class="grid md:grid-cols-4 lg:grid-cols-7 gap-4 mt-6"></div>
+
+    <!-- Recent -->
+    <div class="glass p-4 mt-6">
+
+        <h3 class="font-semibold mb-3">Recent Cities</h3>
+
+        <div id="recentCities" class="flex flex-wrap gap-2"></div>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
